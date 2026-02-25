@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: study-plan-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-studyplan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studyplan123}
+      POSTGRES_DB: ${POSTGRES_DB:-study_plan}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - study-plan-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: study-plan-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - study-plan-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: study-plan-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-studyplan}:${POSTGRES_PASSWORD:-studyplan123}@postgres:5432/${POSTGRES_DB:-study_plan}
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-your-secret-key-change-in-production}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - study-plan-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: study-plan-frontend
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    networks:
+      - study-plan-network
+
+volumes:
+  postgres_data:
+
+networks:
+  study-plan-network:
+    driver: bridge
