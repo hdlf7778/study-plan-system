@@ -100,3 +100,103 @@ study-plan-system/
 ## 许可证
 
 MIT
+
+---
+
+## 生产环境部署
+
+### 快速部署指南
+
+详细的生产环境部署文档请查看 [PRODUCTION.md](PRODUCTION.md)
+
+### 部署步骤概要
+
+1. **准备服务器**
+   - 安装 Docker 和 Docker Compose
+   - 购买域名并配置 DNS 解析
+
+2. **配置环境**
+   - 复制 .env.example 到 .env.production
+   - 设置生产环境变量（数据库密码、密钥等）
+
+3. **上传项目**
+   - 将项目上传到服务器
+   - 或直接在服务器上克隆 GitHub 仓库
+
+4. **启动服务**
+   \`\`\`bash
+   chmod +x deploy-prod.sh
+   ./deploy-prod.sh start
+   \`\`\`
+
+5. **配置 SSL（HTTPS）**
+   - 使用 Let's Encrypt 免费证书
+   - 或上传商业证书到 nginx/ssl/ 目录
+
+6. **验证部署**
+   \`\`\`bash
+   curl https://yourdomain.com/health
+   curl https://yourdomain.com/api/docs
+   \`\`\`
+
+### 生产环境特点
+
+- ✅ PostgreSQL 数据库（生产级）
+- ✅ Redis 缓存
+- ✅ Nginx 反向代理
+- ✅ SSL/HTTPS 加密
+- ✅ 自动健康检查
+- ✅ 日志记录和监控
+- ✅ 数据库自动备份
+
+### 管理命令
+
+\`\`\`bash
+# 启动生产服务
+./deploy-prod.sh start
+
+# 停止服务
+./deploy-prod.sh stop
+
+# 重启服务
+./deploy-prod.sh restart
+
+# 查看服务状态
+./deploy-prod.sh status
+
+# 查看日志
+./deploy-prod.sh logs
+
+# 运行数据库迁移
+./deploy-prod.sh migrate
+\`\`\`
+
+### 备份和恢复
+
+\`\`\`bash
+# 数据库备份
+./scripts/backup.sh
+
+# 数据库恢复
+./scripts/restore.sh
+
+# 启动监控（每 60 秒检查服务）
+./scripts/monitor.sh
+\`\`\`
+
+### 安全建议
+
+1. **修改默认密码** - 首次登录后立即修改 admin 密码
+2. **使用强密码** - 生产环境密码至少 12 位
+3. **配置防火墙** - 只开放必要的端口
+4. **启用 SSL** - 使用 HTTPS 保护数据传输
+5. **定期更新** - 保持系统和依赖库最新
+6. **配置备份** - 启用自动数据库备份
+
+### 故障排查
+
+查看详细的生产环境部署文档：[PRODUCTION.md](PRODUCTION.md)
+
+---
+
+## 相关资源

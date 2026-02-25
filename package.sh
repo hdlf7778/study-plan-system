@@ -29,7 +29,9 @@ cp -r backend "$TEMP_DIR/"
 cp -r frontend "$TEMP_DIR/"
 cp README.md "$TEMP_DIR/"
 cp DEPLOY.md "$TEMP_DIR/"
+cp PRODUCTION.md "$TEMP_DIR/"
 cp docker-compose.yml "$TEMP_DIR/"
+cp docker-compose.prod.yml "$TEMP_DIR/"
 cp .env.example "$TEMP_DIR/"
 cp .gitignore "$TEMP_DIR/"
 
@@ -37,6 +39,7 @@ cp .gitignore "$TEMP_DIR/"
 cp start-mac.sh "$TEMP_DIR/"
 cp start-windows.bat "$TEMP_DIR/"
 cp deploy.sh "$TEMP_DIR/"
+cp deploy-prod.sh "$TEMP_DIR/"
 cp deploy.bat "$TEMP_DIR/"
 
 # 设置启动脚本权限
